@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "profile": {
+    "name": "Cassie",
+    "target_role": "Product Marketing Manager (Social & Live Commerce)",
+    "summary": "Social commerce strategist with 8+ years driving brand content across Douyin, WeChat, and Xiaohongshu ecosystems. Translates product narratives into high-conversion short-video and live-commerce formats — currently managing ¥50K/day Douyin paid-social budget at 2.2–2.4 sustained ROAS. End-to-end content operator: from competitive audit and script architecture through on-set direction, post-production, and data-driven creative iteration. Cross-category portfolio spans F&B, beauty, luxury, and lifestyle for both domestic Chinese and international brands (UK, US, APAC). Bilingual (CET-6) content producer with demonstrable English-language video output for global buyer audiences. Seeking to apply platform-native storytelling expertise and performance-content methodology to hardware/software product marketing at scale."
+  },
+  "match_analysis": {
+    "score": 58,
+    "strengths": [
+      "Deep Douyin ecosystem command — manages ¥50K/day paid-social budget with 2.2–2.4 ROAS, operates AIGC production pipeline (Jimeng, Kling, Hailuo), and runs data-driven creative test-and-kill flywheels",
+      "Full-funnel China social platform fluency across Douyin, WeChat Official Accounts, and Xiaohongshu — including Blue-V enterprise account operations, Mini Program visual strategy, and cross-platform content calendar ownership",
+      "End-to-end short-video and live-commerce content production mastery: script architecture → on-set direction → post-production → performance analytics → template codification → outsourced team QC",
+      "Cross-cultural brand adaptation track record — delivered localized video content for UK (TEMPLESPA), US (PEETS, Skechers), and international B2B buyers segmented by region (SEA, EU, AU)",
+      "8-year content IP track record: 100K+ readership WeChat article, multiple F&B product launches exceeding 20,000 units, and enterprise clients including Martell and McDonald's",
+      "Mandarin–English bilingual capability (CET-6 certified) with tangible English-language CSR and product video deliverables for international audiences"
+    ],
+    "gaps": [
+      "Zero hardware, software, or consumer-electronics product marketing experience — entire portfolio sits in F&B, beauty, fashion, and lifestyle verticals; no demonstrated ability to translate chip architectures, OS features, or hardware specs into consumer-facing content",
+      "No exposure to global matrix organization workflows — missing NPI handoff cadence, HQ-to-region stakeholder alignment, and multi-timezone review/approval cycles at Apple scale",
+      "Career weighted toward content execution (scripting, shooting, editing, performance optimization) rather than upstream product-marketing craft: no evidence of positioning frameworks, messaging hierarchies, competitive battlecards, or sales-enablement toolkits",
+      "No experience managing an annual content calendar or agency roster at the scale of a Fortune-5 consumer brand — largest observed scope is dual-brand SME (2 labels, single market)",
+      "Apple product ecosystem knowledge not evidenced — no macOS, iOS, iPadOS, watchOS, or services (iCloud, Apple Music, App Store) domain signal in work history"
+    ]
+  },
+  "executive_highlights": [
+    {
+      "title": "Social Commerce at Scale",
+      "body": "Manages ¥50K/day Douyin paid-social budget at 2.2–2.4 sustained ROAS for a top-10 Chinese beauty group — operating the exact data-driven content flywheel (test → analyze → scale → kill) required to own Douyin / WeChat / Xiaohongshu live-commerce strategy end-to-end."
+    },
+    {
+      "title": "Global-to-Local Content Localization",
+      "body": "Delivered platform-native short-video and campaign content for international brands including PEETS Coffee (US), TEMPLESPA (UK), and Skechers (US) — the same muscle needed to adapt Apple's global NPI product messaging into Douyin livestream scripts and short-video demos that resonate with Chinese consumers."
+    },
+    {
+      "title": "8-Year Full-Funnel China Platform Fluency",
+      "body": "End-to-end operator across the social content value chain: brand audit → competitive analysis → script architecture → on-set direction → post-production → performance analytics. Managed outsourced creative partners at scale with standardized QC frameworks and reusable playbooks — directly transferable to auditing livestream content for Apple brand compliance."
+    }
+  ],
+  "experiences": [
+    {
+      "company": "上海上美化妆品有限公司 (Shanghai Shangmei Cosmetics)",
+      "role": "Senior Short-Video Content Strategist, Douyin Paid-Social",
+      "duration": "2025.06 – Present",
+      "relevance": "high",
+      "star_breakdown": {
+        "situation": "Shangmei, a top-tier Chinese beauty conglomerate, competes in a saturated Douyin live-commerce arena where creative fatigue causes diminishing ROAS. The brand needed a systematic content engine that could sustain high daily ad spend while preserving margin — not one-off viral hits.",
+        "task": "Own end-to-end Douyin paid-social content strategy. Improve CTR and ROAS through data-driven creative iteration. Build an AIGC pipeline to multiply creative throughput without proportional headcount increase. Establish a replicable framework for identifying and scaling winning content structures.",
+        "action": "Deconstructed viral short-video patterns across the beauty vertical and codified them into 4 reusable creative templates (short-drama mashup, celebrity remix, creator-led demo, efficacy-mechanism edit). Built an AIGC toolchain using Jimeng, Doubao, Kling, and Hailuo to generate spokesperson and product creative variants at speed. Implemented an hourly performance-monitoring loop connecting creative variables (hook type, BGM genre, visual density, CTA placement) to conversion data, enabling granular element-level ROI attribution. Established a test-and-kill optimization flywheel: rapid-publish variants → analyze performance → cut underperformers → amplify winners.",
+        "result": "Sustained single-day peak ad spend of ¥50,000 at average ROI of 2.2–2.4. Multiplied creative asset output velocity through AIGC integration while improving CTR through systematic element-level optimization. Codified repeatable templates that reduced per-campaign strategy ramp time."
+      },
+      "optimized_bullets": [
+        "Own Douyin paid-social content strategy for a top-10 Chinese beauty group, managing ¥50K/day ad spend at 2.2–2.4 sustained ROAS through a data-driven creative test-and-scale flywheel",
+        "Architected an AIGC production pipeline (Jimeng, Kling, Hailuo) generating high-CTR spokesperson and product creative variants — multiplying content velocity without proportional resource increase",
+        "Reverse-engineered viral short-video structural patterns and codified findings into 4 reusable templates, then deployed an hourly performance loop linking creative variables (hook, BGM, visual density, CTA) to conversion data for granular ROI attribution",
+        "Built the analytical bridge between content performance data and creative direction — transforming impression-level metrics into actionable script and edit decisions, mirroring the data→insight→content feedback loop required in product marketing"
+      ]
+    },
+    {
+      "company": "广州萌茶茶餐饮管理有限公司 (Mengchacha F&B Group)",
+      "role": "Brand Marketing Manager, Dual-Brand Social & Visual Strategy",
+      "duration": "2021.05 – 2023.04",
+      "relevance": "high",
+      "star_breakdown": {
+        "situation": "Mengchacha operates two tea-brand chains — 民强茶铺 and 新作之茶 — in China's hyper-competitive new-style tea market. Each brand required distinct visual positioning while sharing operational resources. Social content was the primary driver of in-store traffic, yet output relied on inconsistent outsourced creative partners with no standardized QC framework.",
+        "task": "Define and maintain differentiated brand visual identities across both labels. Own the end-to-end social content calendar (WeChat Official Account + Xiaohongshu). Build a scalable outsourced-creative management system. Drive measurable in-store traffic and new-product sales through social campaigns.",
+        "action": "Conducted competitive content audits to define separate visual territories per brand. Developed annual content calendars synchronized to product launch roadmaps and marketing tentpole events. Built a templated creative-brief system with embedded QC checklists for outsourced design and video teams, standardizing output while slashing revision cycles. Led a WeChat Mini Program visual overhaul — established quarterly photoshoot standards and unified asset specifications across Dianping, Meituan, and Ele.me. Mined social performance data to identify winning visual and narrative patterns, then institutionalized findings into playbooks that guided both internal and external creative teams.",
+        "result": "Drove single-day in-store traffic peaks exceeding 800 visitors and new product launch sales surpassing 20,000 units. Reduced outsourced partner revision cycles from 3-round average to predominantly first-pass approval through standardized brief templates. Unified brand visual identity across WeChat, Xiaohongshu, Mini Program, and food-delivery partner platforms."
+      },
+      "optimized_bullets": [
+        "Owned brand marketing and social content strategy for 2 tea-chain labels simultaneously — translated product roadmap milestones into integrated WeChat + Xiaohongshu content calendars that drove 800+ daily in-store visits and 20,000+ unit new-product launches",
+        "Architected a scalable outsourced-creative management system: standardized brief templates, embedded QC checklists, and visual playbooks that slashed revision cycles from 3 rounds to predominantly first-pass approval",
+        "Led cross-functional WeChat Mini Program visual overhaul — aligned Marketing, R&D, and Operations on quarterly shoot standards and unified asset specifications across Dianping, Meituan, and Ele.me, closing the brand-consistency gap between owned and partner channels",
+        "Institutionalized a data→insight→playbook loop: mined social performance data to identify winning visual and narrative patterns, codified them into reusable guidelines, and trained both internal and external teams — a process directly analogous to content governance at scale"
+      ]
+    },
+    {
+      "company": "PEETS Coffee (JDE Peet's) × ORA",
+      "role": "Brand Video Strategist, International Brand Localization",
+      "duration": "2025.01 – 2025.06",
+      "relevance": "high",
+      "star_breakdown": {
+        "situation": "PEETS, a California-rooted premium coffee brand under JDE Peet's, entered China's competitive coffee market alongside its sub-label ORA. The global brand equity leaned on Berkeley artisanal craft heritage, while ORA targeted a younger, style-forward audience. Both required video content that preserved global brand guardrails while resonating with Chinese social-feed consumption behavior — a classic localization tension.",
+        "task": "Translate two distinct global brand strategy documents into platform-native Chinese video narratives. Manage full-cycle production from pre-production art direction through post-production delivery. Ensure both brands' visual output met premium F&B category benchmarks for social feed cut-through without diluting either identity.",
+        "action": "Conducted deep-dive brand-audit sessions to extract tonal differentiators: PEETS as 'Berkeley craft heritage', ORA as 'urban creative fuel'. Authored separate visual treatment decks (color palette, typography, BGM genre, editing cadence) for each brand. Scouted and procured set-design props, rigged lighting, and directed on-set food-styling and pacing. Managed post-production end-to-end: raw-footage culling, color grading, audio mixing, and iterative revision cycles against multi-stakeholder brand feedback — balancing global brand compliance with local platform-native conventions.",
+        "result": "Delivered a library of high-polish branded video assets deployed across both brands' Chinese social channels. Established a reusable dual-brand production SOP that reduced per-asset turnaround on subsequent shoots. Elevated PEETS China social feed aesthetic to parity with global brand standards — demonstrating the global-to-local content adaptation muscle central to the Apple PMM role."
+      },
+      "optimized_bullets": [
+        "Localized global brand strategy into platform-native Chinese video content for PEETS and ORA — authored differentiated visual playbooks (color, typography, rhythm, BGM) derived from brand-architecture audit, ensuring zero tonal bleed between labels while preserving international brand guardrails",
+        "Managed full-cycle premium content production spanning pre-production art direction, on-set lighting and food-styling direction, and multi-stakeholder post-production revision — directly maps to the end-to-end content governance required in an NPI localization workflow",
+        "Institutionalized a reusable dual-brand shoot SOP covering shot-list templating, prop-inventory management, and stakeholder review cadence, cutting per-asset turnaround for follow-up productions — a project-management scaffold applicable to recurring product-launch content calendars"
+      ]
+    },
+    {
+      "company": "广州都行文化传播有限公司 (Duxing Culture Media)",
+      "role": "Brand Video Strategist, Enterprise Douyin Content",
+      "duration": "2024.05 – 2025.03",
+      "relevance": "high",
+      "star_breakdown": {
+        "situation": "Duxing serves category-diverse enterprise clients — Martell (spirits), Wanglaoji (FMCG), Xiaoyang Shengjian (F&B) — each requiring Douyin Blue-V verified-account content. Each client operated in a distinct vertical with different audience profiles, brand compliance requirements, and platform-algorithm dynamics. No standardized intake-to-delivery workflow existed.",
+        "task": "Build a structured creative-intake process that could accommodate diverse brand requirements. Translate each brand's unique attributes into algorithm-native Douyin short-video conventions without breaching brand governance. Direct on-set execution and iterate edits against both client feedback and platform performance data.",
+        "action": "Designed a 4-stage creative-intake framework applied uniformly across clients: brand audit → audience segmentation → platform-trend mapping → visual proposal (shot list, camera angles, set references, prop inventory). For each client, authored a visual treatment that translated brand-specific attributes into algorithmic-native short-video conventions — hook-first pacing structures, strategic text-overlay density, and comment-loop triggers. Directed on-set shoots and managed iterative post-production refinement against dual success criteria: client brand governance approval AND competitive Douyin engagement metrics.",
+        "result": "Delivered Douyin Blue-V content for Martell, Wanglaoji, and Xiaoyang Shengjian that met each brand's governance standards while achieving competitive engagement rates. The structured intake-to-delivery framework became the agency's default client-onboarding workflow — reducing strategy-to-first-draft cycle time across the client portfolio."
+      },
+      "optimized_bullets": [
+        "Designed and operated a 4-stage creative-intake framework (brand audit → audience segmentation → platform-trend mapping → visual proposal) serving category-diverse enterprise clients including Martell, Wanglaoji, and Xiaoyang Shengjian",
+        "Translated brand-specific attributes into algorithm-native Douyin short-video conventions — hook-first pacing, strategic text-overlay density, and comment-loop triggers — balancing brand compliance requirements with platform performance optimization",
+        "Managed concurrent multi-account Douyin Blue-V content production, aligning each client's distinct brand governance standards with real-time engagement data to inform iterative creative refinement — a scaled-down but structurally analogous model to managing a multi-product-line social content calendar"
+      ]
+    },
+    {
+      "company": "TEMPLESPA (UK Luxury Skincare)",
+      "role": "Video Director, International Brand Content",
+      "duration": "2025.03 – 2025.05",
+      "relevance": "medium",
+      "star_breakdown": {
+        "situation": "TEMPLESPA, a UK luxury skincare brand, needed to enter the Chinese social media market with premium short-video content that preserved its high-end fashion/lifestyle positioning while adapting to Douyin and Xiaohongshu feed conventions.",
+        "task": "Translate the brand's luxury visual identity into platform-native short-video content. Manage end-to-end production from script ideation through final delivery, including on-set talent direction.",
+        "action": "Authored scripts aligned to the brand's premium tonal territory. Directed on-set lighting, set dressing, and host performance to match luxury category benchmarks. Managed post-production and iterative revision cycles against UK stakeholder feedback — balancing global brand guidelines with Chinese platform best practices.",
+        "result": "Delivered polished short-video content that met global luxury brand aesthetic standards and was deployed across the brand's Chinese social channels."
+      },
+      "optimized_bullets": [
+        "Produced premium short-video content for a UK luxury skincare brand entering the Chinese market — managed full-cycle production from script to final delivery, balancing global brand standards with local platform conventions",
+        "Directed on-set talent and post-production revision cycles against international stakeholder feedback, ensuring luxury-category visual benchmarks were met without compromising Douyin-native content pacing"
+      ]
+    },
+    {
+      "company": "广州熙彬贸易有限公司 (Guangzhou Xibin Trading)",
+      "role": "International Brand Content Planner, B2B Market Segmentation",
+      "duration": "2023.10 – 2024.01",
+      "relevance": "high",
+      "star_breakdown": {
+        "situation": "Xibin Trading supplies products to international buyers across Southeast Asia, Europe, the US, and Australia. The company's digital presence treated all buyer regions as a monolith — identical product visuals served to culturally and commercially distinct audiences. The English-language corporate website underperformed on buyer engagement, and no regional content segmentation existed.",
+        "task": "Segment and produce market-specific video content matched to SEA, EU, and AU buyer personas. Produce English-language corporate and CSR video assets to strengthen international brand credibility. Restructure the buyer-facing digital asset library for intuitive self-serve access across time zones.",
+        "action": "Mapped 3 regional buyer personas by price sensitivity, aesthetic preference, and purchasing cadence. Created region-tailored product showcase videos and seasonal campaign warm-up content for each segment. Wrote, directed, and post-produced an English-language CSR video (brand public-welfare initiative and Chinese New Year campaign). Audited the corporate website's visual information architecture and restructured the overseas-buyer digital asset library with region-based taxonomy.",
+        "result": "Delivered market-segmented video assets that sharpened buyer engagement signals across 3 regions. Produced polished bilingual CSR content deployed across global buyer touchpoints. Reduced routine buyer asset-fulfillment turnaround through a self-serve digital library restructuring — enabling asynchronous cross-timezone collaboration."
+      },
+      "optimized_bullets": [
+        "Segmented a generic international buyer audience into 3 regional personas (SEA, EU, AU) and produced differentiated product video content matched to each region's aesthetic preferences and purchasing behavior — a market-segmentation approach directly transferable to tailoring social content by Chinese platform demographics",
+        "Wrote, directed, and post-produced English-language CSR and campaign video assets deployed across global buyer touchpoints — demonstrating bilingual content production capability (CET-6) with tangible deliverables, not just claimed proficiency",
+        "Restructured the overseas-buyer digital asset library with region-based taxonomy, enabling self-serve access that reduced routine asset-fulfillment turnaround and supported asynchronous cross-timezone collaboration"
+      ]
+    },
+    {
+      "company": "独立时尚商拍工作室 (Independent Fashion Studio)",
+      "role": "Creative Production Assistant",
+      "duration": "2021.02 – 2021.04",
+      "relevance": "low",
+      "star_breakdown": {
+        "situation": "",
+        "task": "",
+        "action": "",
+        "result": ""
+      },
+      "optimized_bullets": [
+        "Assisted fashion photography production for Skechers and independent designer brands — developed shoot mood boards, coordinated styling and model casting, and supported on-set lighting and set design, building foundational visual-direction skills later applied to brand video content production."
+      ]
+    },
+    {
+      "company": "广州花燊网络科技有限公司 (Huasheng Interactive)",
+      "role": "Copywriter / Account Executive",
+      "duration": "2019.09 – 2020.09",
+      "relevance": "low",
+      "star_breakdown": {
+        "situation": "",
+        "task": "",
+        "action": "",
+        "result": ""
+      },
+      "optimized_bullets": [
+        "Managed WeChat Official Account content strategy and private-domain operations for Guangzhou Sunac Land; executed SEO campaigns (KOL seeding, press releases, Zhihu content) for Septwolves and Vanmily brands — built early-stage content marketing and client-management fundamentals."
+      ]
+    },
+    {
+      "company": "广州置顶网络科技有限公司 (Top Media)",
+      "role": "New Media Editor & Food Photographer",
+      "duration": "2016.11 – 2019.09",
+      "relevance": "low",
+      "star_breakdown": {
+        "situation": "",
+        "task": "",
+        "action": "",
+        "result": ""
+      },
+      "optimized_bullets": [
+        "Authored 300+ WeChat food/lifestyle articles for 「寻吃」account, achieving a single-article readership peak of 100K+. Produced food photography and GIF content for 100+ F&B brand clients including McDonald's, KFC, Pizza Hut, and Heytea — developed the visual storytelling and audience-engagement instincts later scaled into brand video strategy."
+      ]
+    }
+  ],
+  "education": {
+    "school": "广东财经大学华商学院 (Guangdong University of Finance & Economics, Huashang College)",
+    "degree": "Bachelor of Management, Accounting",
+    "graduation": "2017"
+  },
+  "certifications": [
+    "CET-6 (College English Test Band 6) — Bilingual working proficiency"
+  ],
+  "skills": [
+    "Video Production & Post-Production",
+    "Creative Strategy & Script Architecture",
+    "AIGC Content Generation (Jimeng, Kling, Hailuo, Doubao)",
+    "Social Commerce Analytics (Douyin Qiantouchuan ROI Optimization)",
+    "Cross-Platform Content Calendar Management",
+    "Outsourced Creative Team QC & Playbook Development"
+  ],
+  "recommended_ui_theme": "tech_minimalist"
+}

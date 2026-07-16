@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cassie — Content Operations & Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.3.3/dist/pixi.min.js"></script>
+  <style>
+    /* ============================================================
+       SWISS STYLE — MAGAZINE-GRADE COLOUR SYSTEM
+       Palette: warm charcoal + taupe + muted gray — zero pure black
+       Accent highlights: red-brown (metrics) · deep blue (platforms) · moss green (tech)
+       ============================================================ */
+    :root {
+      --bg:          #f7f6f3;
+      --surface:     #ffffff;
+      --text:        #222222;
+      --text-sec:    #5c5c5c;
+      --text-muted:  #8e8e8e;
+      --border:      #e6e4df;
+      --divider:     #e8e6e0;
+      --accent:      #8aafc8;
+      --accent-hover:#6d96b3;
+      --accent-light:#ecf2f6;
+      --green:       #8ca88c;
+      --green-light: #eef4ee;
+      --warm:        #bfa070;
+      --warm-light:  #faf6f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* ========== SPLASH ========== */
+    #splash { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: #1a1a1a; transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    #splash.fade-out { opacity: 0; pointer-events: none; }
+    #splash canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .splash-overlay { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; max-width: 700px; pointer-events: none; }
+    .splash-overlay > * { pointer-events: auto; }
+    .splash-subhead { font-family: 'Inter', sans-serif; font-size: clamp(0.7rem, 1.2vw, 0.82rem); font-weight: 500; letter-spacing: 0.06em; color: rgba(255,255,255,0.6); margin-bottom: 20px; opacity: 0; animation: splashFadeIn 1.2s 0.15s ease forwards; }
+    .splash-heading { margin-bottom: 16px; opacity: 0; animation: splashFadeIn 1.4s 0.35s ease forwards; }
+    .splash-line { display: block; font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif; font-size: clamp(2.6rem, 5.5vw, 4.4rem); font-weight: 600; letter-spacing: -0.015em; color: #fff; line-height: 1.15; text-shadow: 0 2px 28px rgba(0,0,0,0.3); }
+    .splash-line.italic { font-style: italic; font-weight: 500; color: #e8b4a2; text-shadow: 0 1px 20px rgba(210,140,120,0.3); }
+    .splash-caption { font-family: 'Playfair Display', 'Georgia', serif; font-style: italic; font-size: clamp(0.85rem, 1.4vw, 1rem); color: #e8b4a2; letter-spacing: 0.01em; opacity: 0; animation: splashFadeIn 1.3s 0.65s ease forwards; margin-bottom: 24px; }
+    .splash-intro { font-family: 'Inter', sans-serif; font-size: clamp(0.78rem, 1.2vw, 0.88rem); font-weight: 400; line-height: 1.65; color: rgba(255,255,255,0.58); max-width: 540px; margin: 0 auto 24px; opacity: 0; animation: splashFadeIn 1.3s 0.8s ease forwards; }
+    .splash-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 32px; opacity: 0; animation: splashFadeIn 1.2s 1.0s ease forwards; }
+    .splash-badge { padding: 7px 16px; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 500; color: rgba(255,255,255,0.62); background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; white-space: nowrap; transition: background 0.25s, border-color 0.25s; }
+    .splash-badge:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.25); }
+    .splash-btn-wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: splashFadeIn 1s 1.2s ease forwards; }
+    .splash-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 32px; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; border-radius: 100px; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; }
+    .splash-btn.primary { color: #fff; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); animation: btnBreathe 3s 2.5s ease-in-out infinite; }
+    .splash-btn.primary:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.5); }
+    .splash-btn.secondary { color: rgba(255,255,255,0.75); background: transparent; border: 1px solid rgba(255,255,255,0.18); }
+    .splash-btn.secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: #fff; }
+    @keyframes splashFadeIn { 0% { opacity: 0; transform: translateY(18px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes btnBreathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.1); } 50% { box-shadow: 0 0 32px 4px rgba(255,255,255,0.1); } }
+
+    /* ========== RESUME APP ========== */
+    #resume-app { display: none; padding-bottom: 120px; }
+    #resume-app.visible { display: block; }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+    .t-h1 { font-size: 3.2rem; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+    .t-h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: #4a4a4a; }
+    .t-h3 { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--text-muted); }
+    hr { border: none; height: 1px; background: var(--divider); margin: 0; }
+
+    /* Highlight spans */
+    .hl-metric, .hl-platform, .hl-tech { color: #b26e7a; font-weight: 600; }
+
+    /* PDF button */
+    .pdf-btn-wrap { position: fixed; top: 20px; right: 28px; z-index: 200; }
+    .pdf-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 500; color: #fff; background: var(--text); border: none; border-radius: 6px; cursor: pointer; letter-spacing: -0.005em; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background 0.25s, box-shadow 0.25s; }
+    .pdf-btn:hover { background: #1a1a1a; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .pdf-btn svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; }
+
+    /* Sticky nav */
+    .nav-wrap { position: sticky; top: 0; z-index: 100; background: rgba(247,246,243,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); margin: 0 -32px; padding: 0 32px; }
+    .nav-bar { display: flex; gap: 36px; max-width: 880px; margin: 0 auto; padding: 16px 0; }
+    .nav-bar a { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color 0.25s, border-color 0.25s; }
+    .nav-bar a:hover { color: var(--text); }
+    .nav-bar a.active { color: var(--text); border-bottom-color: var(--accent); }
+    .nav-bar a.nav-external::after { content: ' ↗'; font-size: 0.68rem; letter-spacing: 0; display: inline-block; }
+    .nav-bar a.nav-external {
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.14em;
+      border-bottom: 2px solid var(--accent);
+    }
+    .nav-bar a.nav-external:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    /* Header */
+    .site-header { padding: 72px 0 26px; display: flex; align-items: flex-start; justify-content: space-between; gap: 36px; }
+    .header-text { display: flex; flex-direction: column; gap: 4px; }
+    .header-text h1 { margin: 0; }
+    .header-text h2 { margin: 0; }
+    .avatar-wrap { width: 100px; height: 100px; flex-shrink: 0; border-radius: 50%; overflow: hidden; background: var(--accent-light); position: relative; }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+    .avatar-wrap img.is-loaded { display: block; }
+    .avatar-wrap img.is-loaded + .avatar-fallback { display: none; }
+    .avatar-fallback { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; }
+    .avatar-fallback svg { width: 56px; height: 70px; }
+
+    /* Tab panels */
+    .tab-panel { display: none; opacity: 0; transition: opacity 0.35s ease; padding-top: 40px; }
+    .tab-panel.active { display: block; opacity: 1; }
+
+    /* Summary */
+    .summary-section .section-label { margin-bottom: 20px; }
+    .summary-list { list-style: none; display: flex; flex-direction: column; gap: 22px; margin-bottom: 48px; }
+    .summary-list li { font-size: 0.88rem; line-height: 1.7; color: var(--text-sec); padding-left: 18px; position: relative; }
+    .summary-list li::before { content: '—'; position: absolute; left: 0; top: 0; color: var(--accent); font-size: 0.7rem; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .highlight-card { background: var(--surface); border-radius: 8px; padding: 32px 30px 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 12px rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 14px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .highlight-card:hover { transform: translateY(-5px); box-shadow: 0 6px 18px rgba(0,0,0,0.06), 0 12px 32px rgba(0,0,0,0.05); }
+    .highlight-card .hl-number { font-size: 0.65rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(140,140,140,0.55); }
+    .highlight-card .hl-title { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); line-height: 1.3; }
+    .highlight-card .hl-body { font-size: 0.8rem; line-height: 1.68; color: var(--text-sec); }
+
+    /* Convergence diagram */
+    .conv-diagram { display: flex; align-items: center; gap: 28px; margin: 36px 0 44px; padding: 32px 36px; background: var(--surface); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 2px 10px rgba(0,0,0,0.02); }
+    .conv-tags { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+    .conv-tag { display: inline-block; padding: 8px 16px; font-size: 0.73rem; font-weight: 500; border-radius: 6px; white-space: nowrap; }
+    .conv-tag.c0 { background: rgba(138,175,200,0.14); color: #5a7d94; }
+    .conv-tag.c1 { background: rgba(191,160,112,0.14); color: #8a7048; }
+    .conv-tag.c2 { background: rgba(160,140,190,0.13); color: #685a80; }
+    .conv-tag.c3 { background: rgba(180,190,140,0.14); color: #6a7040; }
+    .conv-arcs { flex: 1; height: 140px; position: relative; }
+    .conv-arcs svg { width: 100%; height: 100%; }
+    .conv-target { flex-shrink: 0; padding: 18px 26px; font-size: 0.8rem; font-weight: 600; color: var(--surface); background: var(--text); border-radius: 8px; white-space: nowrap; letter-spacing: -0.005em; text-align: center; line-height: 1.45; }
+
+    /* Competencies 2-col grid */
+    .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .comp-card { background: var(--surface); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 12px rgba(0,0,0,0.03); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .comp-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.04); }
+    /* Card header — textured paper block with subtle grit */
+    .comp-header {
+      padding: 18px 24px 16px;
+      background: #f5f1eb;
+      background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
+      background-size: 4px 4px;
+      border-bottom: 1px solid #e6e0d8;
+    }
+    .comp-card:hover .comp-header { background-color: #f1ece4; background-image: radial-gradient(rgba(0,0,0,0.035) 1px, transparent 0); background-size: 4px 4px; }
+    .comp-header .comp-title {
+      font-size: 0.82rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text);
+    }
+    /* Card body — description + skill badges */
+    .comp-body { padding: 18px 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .comp-body .comp-desc { font-size: 0.74rem; line-height: 1.6; color: var(--text-sec); }
+    .badge-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .skill-badge { display: inline-flex; align-items: center; padding: 6px 14px; font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 500; letter-spacing: -0.005em; color: var(--text); background: #fafaf8; border: 1px solid var(--border); border-radius: 100px; white-space: nowrap; transition: border-color 0.25s, background 0.25s, color 0.25s; }
+    .skill-badge:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent-hover); }
+    .skill-badge .ai-icons { display: inline-flex; align-items: center; margin-right: 6px; vertical-align: middle; }
+    .skill-badge .ai-icons svg { display: block; width: 14px; height: 14px; }
+    .skill-badge.ai-badge { padding: 5px 12px; font-size: 0.73rem; border-color: var(--accent-light); }
+    .skill-badge.ai-badge:hover { border-color: var(--accent); background: var(--accent-light); }
+
+    /* Experience timeline */
+    .experience-section .section-label { margin-bottom: 36px; }
+    .exp-row { display: grid; grid-template-columns: 148px 1fr; gap: 0 36px; position: relative; }
+    .exp-row::before { content: ''; position: absolute; left: 155px; top: 0; bottom: 0; width: 1px; background: var(--divider); }
+    .exp-row:last-child::before { bottom: 100%; }
+    .exp-gutter { text-align: right; padding-top: 6px; }
+    .exp-gutter .duration { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: -0.005em; color: var(--text-muted); line-height: 1.4; }
+    .exp-content { padding-bottom: 40px; }
+    .exp-content .role { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; color: var(--text); line-height: 1.3; margin-bottom: 4px; }
+    .exp-content .company { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-sec); margin-bottom: 18px; }
+    .exp-card-body { background: var(--surface); border-radius: 8px; padding: 28px 32px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 2px 12px rgba(0,0,0,0.03); transition: box-shadow 0.2s; }
+    .exp-card-body:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.05), 0 4px 18px rgba(0,0,0,0.04); }
+    .bullets { list-style: none; margin-bottom: 0; display: flex; flex-direction: column; gap: 10px; }
+    .bullets li { font-size: 0.875rem; line-height: 1.65; color: var(--text-sec); padding-left: 18px; position: relative; }
+    .bullets li::before { content: '—'; position: absolute; left: 0; top: 0; color: var(--accent); font-size: 0.7rem; }
+    .exp-content-medium { padding-bottom: 36px; }
+    .exp-content-medium .role { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
+    .exp-content-medium .company { font-size: 0.8rem; font-weight: 500; color: var(--text-sec); margin-bottom: 12px; }
+    .exp-content-medium .bullets { gap: 6px; margin-bottom: 0; }
+    .exp-content-medium .bullets li { font-size: 0.825rem; }
+    .exp-content-low { padding-bottom: 22px; }
+    .exp-content-low .role { font-size: 0.85rem; font-weight: 500; letter-spacing: -0.005em; color: #3a3a3a; line-height: 1.3; margin-bottom: 2px; }
+    .exp-content-low .company { font-size: 0.78rem; font-weight: 400; color: var(--text-muted); margin-bottom: 6px; }
+    .exp-content-low .compact-summary { font-size: 0.78rem; line-height: 1.55; color: var(--text-muted); }
+    .exp-subhead { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.13em; color: var(--text-muted); padding: 8px 0 20px; margin-left: 184px; }
+    .exp-credentials { margin-top: 8px; padding-top: 36px; border-top: 1px solid var(--divider); display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .cred-block h4 { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.13em; color: var(--text-muted); margin-bottom: 14px; }
+    .cred-block p, .cred-block li { font-size: 0.82rem; line-height: 1.6; color: var(--text-sec); }
+    .cred-block ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .cred-block ul li { padding-left: 14px; position: relative; }
+    .cred-block ul li::before { content: '—'; position: absolute; left: 0; top: 0; color: var(--accent); font-size: 0.65rem; }
+    .site-footer { text-align: center; padding-top: 32px; margin-top: 48px; border-top: 1px solid var(--divider); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.03em; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 780px) {
+      #resume-app { padding-bottom: 80px; }
+      .container { padding: 0 20px; }
+      .nav-wrap { margin: 0 -20px; padding: 0 20px; }
+      .t-h1 { font-size: 2.2rem; }
+      .site-header { padding: 56px 0 0; flex-direction: column-reverse; align-items: flex-start; gap: 14px; }
+      .avatar-wrap { width: 72px; height: 72px; align-self: flex-start; }
+      .avatar-fallback svg { width: 40px; height: 52px; }
+      .nav-bar { gap: 22px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; padding: 14px 0; }
+      .nav-bar a { font-size: 0.68rem; }
+      .highlights-grid { grid-template-columns: 1fr; gap: 12px; }
+      .highlight-card { padding: 26px 22px 24px; }
+      .conv-diagram { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 22px; }
+      .conv-tags { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .conv-arcs { height: 60px; width: 100%; }
+      .comp-grid { grid-template-columns: 1fr; gap: 14px; }
+      .comp-header { padding: 14px 20px 13px; }
+      .exp-row { grid-template-columns: 1fr; gap: 0; }
+      .exp-row::before { display: none; }
+      .exp-gutter { text-align: left; padding-top: 0; display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+      .exp-content, .exp-content-medium, .exp-content-low { padding-bottom: 28px; }
+      .exp-subhead { margin-left: 0; }
+      .exp-card-body { padding: 20px 18px 18px; }
+      .exp-credentials { grid-template-columns: 1fr; gap: 32px; }
+      .pdf-btn-wrap { top: 12px; right: 12px; }
+      .pdf-btn { padding: 8px 16px; font-size: 0.74rem; }
+    }
+
+    /* ========== PRINT ========== */
+    @media print {
+      @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+      html { font-size: 13px; }
+      body { background: #fff; padding: 0; color: #1a1a1a; }
+      #splash { display: none !important; }
+      .pdf-btn-wrap { display: none; }
+      .nav-wrap { display: none; }
+      #resume-app { display: block !important; }
+      .container { max-width: 100%; padding: 0; }
+      .site-header { padding: 0; flex-direction: row; justify-content: space-between; gap: 18px; }
+      .avatar-wrap { width: 60px; height: 60px; }
+      .avatar-fallback svg { width: 34px; height: 44px; }
+      .t-h1 { font-size: 2.4rem; }
+      .tab-panel { display: block !important; opacity: 1 !important; padding-top: 24px; }
+      hr { background: #d5d5cc; }
+      .summary-list li { font-size: 0.78rem; line-height: 1.55; }
+      .summary-list { gap: 10px; margin-bottom: 28px; }
+      .highlights-grid { gap: 14px; }
+      .highlight-card { box-shadow: none; border: 1px solid #d5d5cc; padding: 18px 18px 16px; break-inside: avoid; }
+      .highlight-card .hl-title { font-size: 0.78rem; }
+      .highlight-card .hl-body { font-size: 0.7rem; line-height: 1.55; }
+      .badge-grid { gap: 5px; }
+      .skill-badge { font-size: 0.66rem; padding: 5px 10px; border-color: #ccc; background: #fff; }
+      .comp-grid { grid-template-columns: 1fr; gap: 14px; }
+      .comp-header { padding: 14px 20px 13px; }
+      .conv-diagram { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 22px; }
+      .conv-tags { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .conv-arcs { height: 60px; width: 100%; }
+      .exp-row { break-inside: avoid; }
+      .exp-row::before { display: none; }
+      .exp-gutter .duration { font-size: 0.7rem; }
+      .exp-content, .exp-content-medium, .exp-content-low { padding-bottom: 24px; }
+      .exp-content .role { font-size: 0.9rem; }
+      .exp-content .company { font-size: 0.75rem; margin-bottom: 12px; }
+      .exp-card-body { box-shadow: none; border: 1px solid #d5d5cc; padding: 18px 20px 16px; }
+      .bullets li { font-size: 0.75rem; line-height: 1.55; }
+      .bullets { gap: 6px; }
+      .exp-content-medium .role { font-size: 0.82rem; }
+      .exp-content-medium .bullets li { font-size: 0.72rem; }
+      .exp-content-low .role { font-size: 0.75rem; }
+      .exp-content-low .compact-summary { font-size: 0.7rem; }
+      .exp-subhead { font-size: 0.62rem; margin-left: 0; padding-top: 20px; padding-bottom: 12px; }
+      .exp-credentials { padding-top: 24px; gap: 32px; }
+      .cred-block p, .cred-block li { font-size: 0.72rem; }
+      .site-footer { font-size: 0.62rem; padding-top: 16px; margin-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-overlay">
+    <p class="splash-subhead">↳ HI, I'M CASSIE</p>
+    <div class="splash-heading">
+      <span class="splash-line">AI Storyteller.</span>
+      <span class="splash-line italic">Creative</span>
+      <span class="splash-line">Director.</span>
+    </div>
+    <p class="splash-caption">→ bringing stories to life through pixels &amp; prompts</p>
+    <p class="splash-intro">"I direct and edit video content that connects deeply with audiences worldwide. Currently leveraging cutting-edge AIGC workflows—from text-to-video to interactive virtual humans—to scale content creation without losing the human touch."</p>
+    <div class="splash-badges">
+      <span class="splash-badge">Video Director</span>
+      <span class="splash-badge">Content Editor</span>
+      <span class="splash-badge">AIGC Creator</span>
+      <span class="splash-badge">Tech-driven</span>
+      <span class="splash-badge">Coffee Lover ☕</span>
+      <span class="splash-badge">Dog &amp; Cat Fan 🐾</span>
+    </div>
+    <div class="splash-btn-wrap">
+      <button class="splash-btn primary" id="btn-works">See my works &rarr;</button>
+      <button class="splash-btn secondary" id="btn-about">About me ✦</button>
+    </div>
+  </div>
+</div>
+
+<div id="resume-app">
+  <div class="pdf-btn-wrap">
+    <button class="pdf-btn" onclick="window.print()" title="Save as PDF">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Save as PDF
+    </button>
+  </div>
+  <div class="nav-wrap">
+    <nav class="nav-bar">
+      <a href="#" data-tab="summary" class="active">Summary</a>
+      <a href="#" data-tab="competencies">Competencies</a>
+      <a href="#" data-tab="experience">Experience</a>
+      <a href="https://www.feicut.com/fv/FVdlzxlc27n5?cm=2&fc=30&p=0" target="_blank" rel="noopener noreferrer" class="nav-external">Portfolio</a>
+    </nav>
+  </div>
+  <div class="container">
+    <header class="site-header">
+      <div class="header-text">
+        <h1 class="t-h1" id="name">Cassie</h1>
+        <h2 class="t-h2" id="role"></h2>
+      </div>
+      <div class="avatar-wrap">
+        <img id="avatar-img" src="avatar.png" alt="Cassie" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" onload="this.classList.add('is-loaded');">
+        <div class="avatar-fallback">
+          <svg viewBox="0 0 56 70" fill="none"><ellipse cx="28" cy="22" rx="13" ry="12" stroke="#a8bcc8" stroke-width="1" fill="none"/><path d="M10 58C10 44 18 36 28 36C38 36 46 44 46 58" stroke="#a8bcc8" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M20 26C21.5 18.5 24 15 28 15C32 15 34.5 18.5 36 26" stroke="#a8bcc8" stroke-width="0.7" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </header>
+    <hr>
+    <section class="tab-panel active" id="tab-summary">
+      <div class="summary-section">
+        <p class="t-h3 section-label">Professional Summary</p>
+        <ul class="summary-list" id="summary-list"></ul>
+        <div id="conv-diagram"></div>
+      </div>
+      <p class="t-h3 section-label" style="margin-bottom:24px;">Executive Highlights</p>
+      <div class="highlights-grid" id="highlights-grid"></div>
+    </section>
+    <section class="tab-panel" id="tab-competencies">
+      <div class="comp-grid" id="comp-grid"></div>
+    </section>
+    <section class="tab-panel" id="tab-experience">
+      <div class="experience-section">
+        <p class="t-h3 section-label">Experience</p>
+        <div id="exp-container"></div>
+        <div class="exp-credentials">
+          <div class="cred-block"><h4>Education</h4><p id="edu-text"></p></div>
+          <div class="cred-block"><h4>Certifications</h4><ul id="cert-list"></ul></div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">ResuWeb AI · Content Operations & Production</footer>
+  </div>
+</div>
+
+<script type="application/json" id="resume-data">{"profile":{"name":"Cassie","target_role":"Content Coordinator"},"summary_bullets":["8+ years orchestrating multi-format short-video production across <span class=\"hl-platform\">Douyin</span> and international brand ecosystems. Currently spearheads end-to-end content operations fueling <span class=\"hl-metric\">¥50K/day</span> paid-social ad spend at <span class=\"hl-metric\">2.2–2.4 sustained ROI</span> — spanning content calendar governance, cross-functional partner liaison, outsourced creative QC, and performance analytics.","Architected and operates a production-grade <span class=\"hl-tech\">AIGC toolchain</span> (Jimeng, Kling, Hailuo, Doubao) that generates high-CTR creative variants at scale. Full-cycle editor proficient in CapCut, Premiere, and Jianying — holds end-to-end ownership across raw-footage selection, color grading, audio mixing, and final delivery.","Delivered culturally nuanced, platform-native content for UK (<span class=\"hl-platform\">TEMPLESPA</span>), US (<span class=\"hl-platform\">Peet's Coffee</span>), and APAC B2B markets. Spearheaded the end-to-end production of English-language CSR and campaign deliverables. Architected and governed region-segmented digital asset libraries, enabling seamless global collaboration for international stakeholders across three continents. Deeply ingrained in global toy-collecting and subculture ecosystems, I transform creative passion into platform-native content that resonates with the Gen-Z collector community."],"executive_highlights":[{"title":"Content Orchestration at Scale","body":"Spearheads multi-format short-video production (short-drama mashups, creator demos, product showcases, ad creative variants) via scalable, repeatable workflows — currently fueling <span class=\"hl-metric\">¥50K/day</span> paid-social ad spend at <span class=\"hl-metric\">2.2–2.4</span> ROI. Orchestrates end-to-end content operations: calendar governance, cross-functional partner liaison, outsourced creative QC, and performance analytics."},{"title":"AI-Powered Content Production Engine","body":"Architected and operates a production-grade <span class=\"hl-tech\">AIGC toolchain</span> — Jimeng, Kling, Hailuo, Doubao — generating AI spokesperson and product creative variants at scale. Produces and <span class=\"hl-tech\">A/B tests</span> multiple ad creative variants daily through an hourly performance-feedback loop, a methodology directly transferable to <span class=\"hl-platform\">Meta</span>, <span class=\"hl-platform\">Google</span>, and X ad creative testing workflows."},{"title":"Global Asset Operations & Cross-Functional Governance","body":"Established and governed region-segmented digital asset libraries with self-serve taxonomy for international stakeholders across 3 continents. Orchestrated content supply chains spanning internal teams, outsourced partners, and cross-functional departments — the exact operational cadence required for brand account + KOL/unboxing account + <span class=\"hl-platform\">TikTok</span> Shop partner coordination."}],"experiences":[{"company":"上海上美化妆品有限公司 (Shanghai Shangmei Cosmetics)","role":"Senior Short-Video Content Operator, <span class=\"hl-platform\">Douyin</span> Paid-Social","duration":"2025.06 – Present","relevance":"high","optimized_bullets":["Produce 4+ short-video formats daily (short-drama mashups, celebrity remixes, creator demos, mechanism edits) for <span class=\"hl-platform\">Douyin</span> paid-social, fueling <span class=\"hl-metric\">¥50K/day</span> ad spend at <span class=\"hl-metric\">2.2–2.4 sustained ROI</span>","Architected and operate a production-grade <span class=\"hl-tech\">AIGC pipeline</span> (Jimeng, Kling, Hailuo, Doubao) generating AI spokesperson and product creative variants — amplifying creative throughput without proportional headcount increase","Drive an hourly performance-feedback loop linking creative variables (hook, BGM, visual density, CTA) to conversion data, enabling data-driven creative iteration — methodology directly transferable to <span class=\"hl-platform\">Meta</span>/<span class=\"hl-platform\">Google</span>/<span class=\"hl-platform\">TikTok</span> ad creative testing workflows","Partner with paid-ad and e-commerce teams to align creative output with campaign performance targets, governing multi-stakeholder feedback and revision cycles"]},{"company":"广州萌茶茶餐饮管理有限公司 (Mengchacha F&B Group)","role":"Social Media Content Coordinator, Dual-Brand Operations","duration":"2021.05 – 2023.04","relevance":"high","optimized_bullets":["Orchestrated end-to-end social content production and daily publishing calendar for 2 brand accounts across <span class=\"hl-platform\">WeChat</span> and <span class=\"hl-platform\">Xiaohongshu</span> — generating <span class=\"hl-metric\">800+</span> daily in-store visits and <span class=\"hl-metric\">20,000+</span> unit new-product launches","Established a scalable outsourced-creative QC system (standardized briefs, checklists, visual playbooks) that reduced revision cycles from 3 rounds to predominantly first-pass approval — a governance framework directly applicable to managing KOL and partner-supplied content assets","Spearheaded cross-functional alignment across Marketing, R&D, and Operations for a <span class=\"hl-platform\">WeChat</span> Mini Program visual overhaul, establishing unified asset specifications across Dianping, Meituan, and Ele.me","Synthesized social performance data to identify winning content patterns and institutionalized findings into reusable production playbooks — the same data→insight→content optimization loop the JD describes"]},{"company":"<span class=\"hl-platform\">Peet's Coffee</span> (JDE Peet's) × ORA","role":"Short-Video Content Producer, International Brand (Project-based)","duration":"2025.01 – 2025.06","relevance":"high","optimized_bullets":["Delivered dual-brand short-video content for a US premium coffee brand and its sub-label — governed full-cycle production from pre-production through post-production, balancing international brand guardrails with platform-native content pacing","Refined and shipped high-polish video assets across multiple international stakeholder revision cycles — the same multi-feedback production workflow required when producing <span class=\"hl-platform\">TikTok</span>/<span class=\"hl-platform\">Instagram</span> content reviewed by global brand teams","Institutionalized a reusable dual-brand production SOP (shot-list templating, prop management, review cadence) that accelerated per-asset turnaround — a production scaffold directly applicable to recurring content calendar execution"]},{"company":"广州都行文化传播有限公司 (Duxing Culture Media)","role":"Short-Video Content Coordinator, Multi-Brand Enterprise Accounts","duration":"2024.05 – 2025.03","relevance":"high","optimized_bullets":["Orchestrated concurrent short-video production for 3+ enterprise brand accounts (<span class=\"hl-platform\">Martell</span>, <span class=\"hl-platform\">Wanglaoji</span>, Xiaoyang Shengjian) across distinct verticals — operating a structured 4-stage production framework adaptable to any brand or category","Refined and delivered algorithm-native short-video content using hook-first pacing, strategic text-overlay density, and comment-loop triggers — core structural techniques directly applicable to <span class=\"hl-platform\">TikTok</span> and <span class=\"hl-platform\">Instagram</span> Reels content production","Governed multi-account publishing cadence and coordinated with client brand teams for approval cycles — a scaled model of brand account + KOL/unboxing account content operations"]},{"company":"<span class=\"hl-platform\">TEMPLESPA</span> (UK Luxury Skincare)","role":"Short-Video Content Producer, International Brand (Project-based)","duration":"2025.03 – 2025.05","relevance":"high","optimized_bullets":["Delivered premium short-video content for a UK luxury brand's China market entry — governed full-cycle production from script through final delivery, adapting international brand aesthetics for platform-native short-video formats","Navigated post-production revision cycles against international stakeholder feedback, shipping content that met global luxury visual benchmarks without compromising platform-native pacing"]},{"company":"广州熙彬贸易有限公司 (Guangzhou Xibin Trading)","role":"International Content Coordinator & Asset Manager, B2B Global Markets","duration":"2023.10 – 2024.01","relevance":"high","optimized_bullets":["Produced region-specific product video content for SEA, EU, and AU buyer audiences — the same market-segmentation logic required when tailoring <span class=\"hl-platform\">TikTok</span> content for different regional audience preferences","Authored, directed, and post-produced English-language brand and campaign videos for global buyer audiences — demonstrating bilingual content production capability (CET-6) with shipped deliverables","Established and maintained a region-segmented digital asset library with self-serve taxonomy, reducing routine asset-fulfillment turnaround and enabling asynchronous cross-timezone collaboration — directly maps to the JD requirement for unified brand asset library management"]},{"company":"独立时尚商拍工作室 (Independent Fashion Studio)","role":"Creative Production Assistant","duration":"2021.02 – 2021.04","relevance":"low","optimized_bullets":["Supported fashion photography and video production for <span class=\"hl-platform\">Skechers</span> and independent designer brands — developed shoot mood boards, coordinated styling and model casting, and assisted with on-set lighting and set design, building foundational production and coordination capabilities."]},{"company":"广州花燊网络科技有限公司 (Huasheng Interactive)","role":"Copywriter / Account Executive","duration":"2019.09 – 2020.09","relevance":"low","optimized_bullets":["Governed <span class=\"hl-platform\">WeChat</span> Official Account content calendar and private-domain community operations for brand accounts; executed SEO campaigns (KOL seeding, press releases, Zhihu content) for consumer brands — built early-stage content marketing and client-management fundamentals."]},{"company":"广州置顶网络科技有限公司 (Top Media)","role":"New Media Content Editor & Photographer","duration":"2016.11 – 2019.09","relevance":"low","optimized_bullets":["Authored 300+ short-form articles and original food photography/GIF content for a <span class=\"hl-platform\">WeChat</span> food media account reaching <span class=\"hl-metric\">100K+</span> single-article readership; served 100+ brand clients including McDonald's, KFC, Pizza Hut, and Heytea — developed the visual storytelling, editing, and audience-engagement fundamentals underpinning all subsequent short-video production work."]}],"education":{"school":"广东财经大学华商学院","degree":"Bachelor of Management, Accounting","graduation":"2017"},"certifications":["CET-6 — Bilingual working proficiency"],"competency_categories":[{"title":"Production & Editing","skills":["CapCut / Premiere / Jianying","Short-Video Editing & Post-Production"]},{"title":"AI & Technology","skills":["即梦","Higgisfield","ChatGPT","Gemini","Claude"]},{"title":"Platform & Operations","skills":["TikTok & Instagram Reels Production","Content Calendar Execution","Brand Asset Library Management"]},{"title":"Analytics & Performance","skills":["Ad Creative Variant Production & A/B Testing","Performance Data Tracking (CTR, ROI, Engagement)"]},{"title":"Collaboration & Communication","skills":["Cross-Functional Partner Coordination","Bilingual Content Production (EN/CN)"]}],"splashBgUrl":"./splash-bg.jpg"}</script>
+
+<!-- PIXIJS FLUID SPLASH -->
+<script>
+(function(){var data=JSON.parse(document.getElementById('resume-data').textContent);var splash=document.getElementById('splash');var btnWorks=document.getElementById('btn-works');var btnAbout=document.getElementById('btn-about');var resumeApp=document.getElementById('resume-app');var SPLASH_BG_URL=data.splashBgUrl||'./splash-bg.jpg';if(typeof PIXI==='undefined'){splash.style.display='none';resumeApp.classList.add('visible');initResume();return}var isMobile=window.innerWidth<600;var DISP_RT_SIZE=isMobile?256:512;var NUM_FLOW_BLOBS=isMobile?3:5;function generateFallbackCanvas(){var c=document.createElement('canvas');c.width=1024;c.height=768;var ctx=c.getContext('2d');var base=ctx.createLinearGradient(0,0,c.width,c.height);base.addColorStop(0,'#c4b8a8');base.addColorStop(0.3,'#d8c8b4');base.addColorStop(0.6,'#b8a898');base.addColorStop(1,'#a89880');ctx.fillStyle=base;ctx.fillRect(0,0,c.width,c.height);var pools=[{x:200,y:150,r:350,c:'#8aafc8'},{x:700,y:200,r:280,c:'#bfa070'},{x:500,y:500,r:320,c:'#8ca88c'},{x:800,y:550,r:250,c:'#a8c4d8'},{x:120,y:600,r:180,c:'#d4b896'}];pools.forEach(function(p){var g=ctx.createRadialGradient(p.x,p.y,30,p.x,p.y,p.r);g.addColorStop(0,p.c);g.addColorStop(0.5,p.c+'44');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height)});var imageData=ctx.getImageData(0,0,c.width,c.height);var d=imageData.data;for(var i=0;i<d.length;i+=4){var noise=(Math.random()-0.5)*18;d[i]=Math.min(255,Math.max(0,d[i]+noise));d[i+1]=Math.min(255,Math.max(0,d[i+1]+noise));d[i+2]=Math.min(255,Math.max(0,d[i+2]+noise))}ctx.putImageData(imageData,0,0);return c}var app=new PIXI.Application({resizeTo:splash,backgroundAlpha:0,antialias:true,resolution:Math.min(window.devicePixelRatio||1,2),autoDensity:true});splash.insertBefore(app.view,splash.firstChild);var bgSprite,bgTexture,displacementRT,displacementSprite,displacementFilter,dispGraphics;var flowBlobs=[],ripplePool=[],mouseX=app.screen.width/2,mouseY=app.screen.height/2,mouseActive=false,explodePhase=0,explodeProgress=0,explodeDuration=0.9;function setupBackground(texture){bgTexture=texture;var scaleX=app.screen.width/texture.width;var scaleY=app.screen.height/texture.height;var scale=Math.max(scaleX,scaleY);bgSprite=new PIXI.Sprite(texture);bgSprite.anchor.set(0.5);bgSprite.x=app.screen.width/2;bgSprite.y=app.screen.height/2;bgSprite.scale.set(scale);app.stage.addChildAt(bgSprite,0);setupDisplacement()}function setupDisplacement(){displacementRT=PIXI.RenderTexture.create({width:DISP_RT_SIZE,height:DISP_RT_SIZE});displacementSprite=new PIXI.Sprite(displacementRT);displacementSprite.width=app.screen.width;displacementSprite.height=app.screen.height;displacementSprite.anchor.set(0.5);displacementSprite.x=app.screen.width/2;displacementSprite.y=app.screen.height/2;displacementFilter=new PIXI.filters.DisplacementFilter(displacementSprite,isMobile?25:35);bgSprite.filters=[displacementFilter];dispGraphics=new PIXI.Graphics();for(var i=0;i<NUM_FLOW_BLOBS;i++){flowBlobs.push({cx:Math.random()*DISP_RT_SIZE,cy:Math.random()*DISP_RT_SIZE,radius:DISP_RT_SIZE*(0.2+Math.random()*0.35),alpha:0.25+Math.random()*0.2,speedX:(Math.random()-0.5)*DISP_RT_SIZE*0.025,speedY:(Math.random()-0.5)*DISP_RT_SIZE*0.03,phaseOffset:Math.random()*Math.PI*2})}}function renderDisplacement(delta){dispGraphics.clear();var half=DISP_RT_SIZE/2;var dispScale=explodePhase===1?35+explodeProgress*200:(isMobile?25:35);var time=performance.now()*0.001;for(var i=0;i<flowBlobs.length;i++){var b=flowBlobs[i];var dx=Math.sin(time*0.4+b.phaseOffset)*half*0.3;var dy=Math.cos(time*0.35+b.phaseOffset*1.3)*half*0.3;var x=b.cx+dx+b.speedX*time*20;var y=b.cy+dy+b.speedY*time*20;x=((x%DISP_RT_SIZE)+DISP_RT_SIZE)%DISP_RT_SIZE;y=((y%DISP_RT_SIZE)+DISP_RT_SIZE)%DISP_RT_SIZE;var r=b.radius;for(var s=6;s>=0;s--){var rr=r*(s/6);var a=b.alpha*(1-s/6)*0.5;dispGraphics.beginFill(0xffffff,a);dispGraphics.drawCircle(x,y,rr);dispGraphics.endFill()}}var mx=(mouseX/app.screen.width)*DISP_RT_SIZE;var my=(mouseY/app.screen.height)*DISP_RT_SIZE;if(mouseActive){for(var g=4;g>=0;g--){var gr=30+g*18;var ga=0.12*(1-g/5);dispGraphics.beginFill(0xffffff,ga);dispGraphics.drawCircle(mx,my,gr);dispGraphics.endFill()}}for(var r=ripplePool.length-1;r>=0;r--){var rip=ripplePool[r];rip.age+=delta;if(rip.age>rip.life){ripplePool.splice(r,1);continue}var progress=rip.age/rip.life;var radius=rip.maxR*progress;var alpha=rip.alpha*(1-progress);dispGraphics.lineStyle(2,0xffffff,alpha);dispGraphics.drawCircle(rip.x,rip.y,radius);dispGraphics.lineStyle(0);dispGraphics.beginFill(0xffffff,alpha*0.3);dispGraphics.drawCircle(rip.x,rip.y,radius*0.7);dispGraphics.endFill()}if(explodePhase===1){var ex=(app.screen.width/2/app.screen.width)*DISP_RT_SIZE;var ey=(app.screen.height/2/app.screen.height)*DISP_RT_SIZE;var er=explodeProgress*DISP_RT_SIZE*0.7;var ea=(1-explodeProgress)*0.6;dispGraphics.lineStyle(3,0xffffff,ea);dispGraphics.drawCircle(ex,ey,er);dispGraphics.lineStyle(0);dispGraphics.beginFill(0xffffff,ea*0.4);dispGraphics.drawCircle(ex,ey,er*0.9);dispGraphics.endFill()}app.renderer.render(dispGraphics,{renderTexture:displacementRT,clear:true});if(displacementFilter){displacementFilter.scale.x=dispScale;displacementFilter.scale.y=dispScale}}app.ticker.add(function(delta){if(explodePhase===1){explodeProgress+=delta*(1/60)/explodeDuration;if(explodeProgress>=1){explodeProgress=1;explodePhase=2;splash.classList.add('fade-out');setTimeout(function(){splash.style.display='none';resumeApp.classList.add('visible');initResume();app.destroy(true,{children:true,texture:true})},800)}}renderDisplacement(delta)});splash.addEventListener('mousemove',function(e){mouseX=e.clientX;mouseY=e.clientY;mouseActive=true;var now=performance.now();if(!splash._lastRipple||now-splash._lastRipple>120){splash._lastRipple=now;var rx=(e.clientX/window.innerWidth)*DISP_RT_SIZE;var ry=(e.clientY/window.innerHeight)*DISP_RT_SIZE;ripplePool.push({x:rx,y:ry,maxR:DISP_RT_SIZE*0.08+Math.random()*DISP_RT_SIZE*0.06,alpha:0.3+Math.random()*0.2,life:60+Math.random()*30,age:0});if(ripplePool.length>12)ripplePool.shift()}});splash.addEventListener('mouseleave',function(){mouseActive=false});splash.addEventListener('touchmove',function(e){var t=e.touches[0];mouseX=t.clientX;mouseY=t.clientY;mouseActive=true;var rx=(t.clientX/window.innerWidth)*DISP_RT_SIZE;var ry=(t.clientY/window.innerHeight)*DISP_RT_SIZE;ripplePool.push({x:rx,y:ry,maxR:DISP_RT_SIZE*0.06,alpha:0.25,life:40,age:0});if(ripplePool.length>8)ripplePool.shift()},{passive:true});splash.addEventListener('touchend',function(){mouseActive=false});function dismissSplash(){if(explodePhase>0)return;explodePhase=1;explodeProgress=0;btnWorks.style.pointerEvents='none';btnWorks.style.opacity='0';btnAbout.style.pointerEvents='none';btnAbout.style.opacity='0'}btnWorks.addEventListener('click',function(){dismissSplash();setTimeout(function(){var el=document.getElementById('resume-app');if(el)el.scrollIntoView({behavior:'smooth'})},900)});btnAbout.addEventListener('click',function(){dismissSplash();setTimeout(function(){var el=document.getElementById('tab-summary');if(el)el.scrollIntoView({behavior:'smooth'})},900)});var img=new Image();img.crossOrigin='anonymous';img.onload=function(){var tex=PIXI.Texture.from(img);setupBackground(tex)};img.onerror=function(){var fallbackCanvas=generateFallbackCanvas();var tex=PIXI.Texture.from(fallbackCanvas);setupBackground(tex)};img.src=SPLASH_BG_URL})();
+</script>
+
+<!-- RESUME APP LOGIC -->
+<script>
+function initResume(){var data=JSON.parse(document.getElementById('resume-data').textContent);
+document.getElementById('name').textContent=data.profile.name||'Cassie';
+document.getElementById('role').innerHTML=data.profile.target_role;
+var sl=document.getElementById('summary-list');data.summary_bullets.forEach(function(b){var li=document.createElement('li');li.innerHTML=b;sl.appendChild(li)});
+/* Convergence diagram */
+(function(){var tags=['AIGC Tools','Multi-format Production','Global Asset Library','Team Coordination'];var diagram=document.getElementById('conv-diagram');diagram.className='conv-diagram';var tagsCol=document.createElement('div');tagsCol.className='conv-tags';var tc=['c0','c1','c2','c3'];tags.forEach(function(t,j){var span=document.createElement('span');span.className='conv-tag '+tc[j];span.textContent=t;tagsCol.appendChild(span)});diagram.appendChild(tagsCol);var arcsWrap=document.createElement('div');arcsWrap.className='conv-arcs';arcsWrap.innerHTML='<svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg"><path d="M 4 16 Q 78 16, 152 44" stroke="#b0a898" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 4 42 Q 78 42, 152 48" stroke="#a89888" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 4 68 Q 78 68, 152 52" stroke="#b0a898" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M 4 94 Q 78 94, 152 56" stroke="#a89888" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="152" cy="44" r="2.2" fill="#8a7a6a" opacity="0.55"/><circle cx="152" cy="48" r="2.2" fill="#7a6a5a" opacity="0.6"/><circle cx="152" cy="52" r="2.2" fill="#8a7a6a" opacity="0.55"/><circle cx="152" cy="56" r="2.2" fill="#7a6a5a" opacity="0.6"/><circle cx="152" cy="50" r="6" fill="none" stroke="#a09080" stroke-width="0.5" opacity="0.35"/></svg>';diagram.appendChild(arcsWrap);var target=document.createElement('div');target.className='conv-target';target.innerHTML='Achieving<br>ROI 2.2–2.4<br>at Velocity';diagram.appendChild(target)})();
+/* Executive Highlights */ var hg=document.getElementById('highlights-grid');data.executive_highlights.forEach(function(hl,i){var card=document.createElement('div');card.className='highlight-card';card.innerHTML='<span class="hl-number">0'+(i+1)+'</span><span class="hl-title">'+hl.title+'</span><p class="hl-body">'+hl.body+'</p>';hg.appendChild(card)});
+/* Competencies */ var AI_ICON_MAP={'即梦':'<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="#6366f1" opacity="0.10"/><path d="M9 2.2L10.8 5.8H14.8L11.5 8.2L12.8 12L9 9.6 5.2 12 6.5 8.2 3.2 5.8H7.2z" fill="#6366f1" opacity="0.82"/><circle cx="9" cy="7.2" r="1.2" fill="#6366f1"/></svg>','Higgisfield':'<svg viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="2.2" fill="none" stroke="#0d9488" stroke-width="1.3"/><path d="M6 6.5v8M10.5 6.5v8M6 10.5h4.5" stroke="#0d9488" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="5" r="1.4" fill="#14b8a6" opacity="0.8"/></svg>','ChatGPT':'<svg viewBox="0 0 18 18"><defs><clipPath id="cg-clip3"><circle cx="9" cy="9" r="7"/></clipPath></defs><g clip-path="url(#cg-clip3)"><circle cx="9" cy="9" r="2" fill="#10a37f" opacity="0.9"/><ellipse cx="9" cy="2.8" rx="2.1" ry="4.6" fill="#10a37f" opacity="0.88"/><ellipse cx="9" cy="2.8" rx="2.1" ry="4.6" transform="rotate(60,9,9)" fill="#10a37f" opacity="0.88"/><ellipse cx="9" cy="2.8" rx="2.1" ry="4.6" transform="rotate(120,9,9)" fill="#10a37f" opacity="0.88"/><ellipse cx="9" cy="2.8" rx="2.1" ry="4.6" transform="rotate(180,9,9)" fill="#10a37f" opacity="0.88"/><ellipse cx="9" cy="2.8" rx="2.1" ry="4.6" transform="rotate(240,9,9)" fill="#10a37f" opacity="0.88"/><ellipse cx="9" cy="2.8" rx="2.1" ry="4.6" transform="rotate(300,9,9)" fill="#10a37f" opacity="0.88"/></g></svg>','Gemini':'<svg viewBox="0 0 18 18"><defs><linearGradient id="gm-grad3" x1="2" y1="2" x2="16" y2="16"><stop offset="0%" stop-color="#4285f4"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M9 1.0C8.1 3.3 6.5 5.1 4.2 6C6.5 6.9 8.1 8.7 9 11C9.9 8.7 11.5 6.9 13.8 6C11.5 5.1 9.9 3.3 9 1.0Z" fill="url(#gm-grad3)" opacity="0.92"/><circle cx="9" cy="6" r="1" fill="#4285f4" opacity="0.7"/></svg>','Claude':'<svg viewBox="0 0 18 18"><path d="M4.5 8.5C4.5 4.2 7.2 2.5 9.5 2.5C12.5 2.5 13.5 5 13.5 7C13.5 9.5 11 11.5 8.5 12C6.5 12.5 4.5 13.5 4.5 15.5" stroke="#d97757" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="7" r="0.8" fill="#d97757" opacity="0.7"/></svg>'};
+var CARD_DEFS=[{title:'Production & Editing',desc:'Full-cycle short-video production across formats. Proficient in industry-standard NLE tools.',skills:['CapCut / Premiere / Jianying','Short-Video Editing & Post-Production']},{title:'AI & Technology',desc:'Production-grade AIGC pipeline spanning ideation, generation, and final creative output.',skills:['即梦','Higgisfield','ChatGPT','Gemini','Claude'],hasAiIcons:true},{title:'Platform & Operations',desc:'Cross-platform content calendar execution, brand asset library management, and publishing rhythm.',skills:['TikTok & Instagram Reels Production','Content Calendar Execution','Brand Asset Library Management']},{title:'Analytics & Collaboration',desc:'Performance tracking, cross-functional partner coordination, and bilingual content delivery.',skills:['Ad Creative Variant Production & A/B Testing','Performance Data Tracking (CTR, ROI, Engagement)','Cross-Functional Partner Coordination','Bilingual Content Production (EN/CN)']}];
+var cg=document.getElementById('comp-grid');CARD_DEFS.forEach(function(card){var el=document.createElement('div');el.className='comp-card';el.innerHTML='<div class="comp-header"><span class="comp-title">'+card.title+'</span></div><div class="comp-body"><p class="comp-desc">'+card.desc+'</p><div class="badge-grid"></div></div>';var bg=el.querySelector('.badge-grid');card.skills.forEach(function(s){var span=document.createElement('span');span.className='skill-badge';if(card.hasAiIcons&&AI_ICON_MAP[s]){span.className+=' ai-badge';span.innerHTML='<span class="ai-icons">'+AI_ICON_MAP[s]+'</span>'+s}else{span.textContent=s}bg.appendChild(span)});cg.appendChild(el)});
+/* Experience */ var ec=document.getElementById('exp-container');var hi=data.experiences.filter(function(e){return e.relevance==='high'});var me=data.experiences.filter(function(e){return e.relevance==='medium'});var lo=data.experiences.filter(function(e){return e.relevance==='low'});function btr(exp,html,cls){var row=document.createElement('div');row.className='exp-row';row.innerHTML='<div class="exp-gutter"><span class="duration">'+exp.duration+'</span></div><div class="'+cls+'">'+html+'</div>';return row}hi.forEach(function(exp){var html='<span class="role">'+exp.role+'</span><span class="company">'+exp.company+'</span><div class="exp-card-body"><ul class="bullets">'+exp.optimized_bullets.map(function(b){return'<li>'+b+'</li>'}).join('')+'</ul></div>';ec.appendChild(btr(exp,html,'exp-content'))});if(me.length>0){var sm=document.createElement('p');sm.className='exp-subhead';sm.textContent='Additional Project Experience';ec.appendChild(sm);me.forEach(function(exp){var html='<span class="role">'+exp.role+'</span><span class="company">'+exp.company+'</span><ul class="bullets">'+exp.optimized_bullets.map(function(b){return'<li>'+b+'</li>'}).join('')+'</ul>';ec.appendChild(btr(exp,html,'exp-content-medium'))})}if(lo.length>0){var sl=document.createElement('p');sl.className='exp-subhead';sl.textContent='Earlier Career';ec.appendChild(sl);lo.forEach(function(exp){var html='<span class="role">'+exp.role+'</span><span class="company">'+exp.company+'</span><p class="compact-summary">'+exp.optimized_bullets[0]+'</p>';ec.appendChild(btr(exp,html,'exp-content-low'))})};
+/* Education & Certs */ var edu=data.education;document.getElementById('edu-text').textContent=edu.degree+' — '+edu.school+' ('+edu.graduation+')';var cl=document.getElementById('cert-list');data.certifications.forEach(function(c){var li=document.createElement('li');li.textContent=c;cl.appendChild(li)});
+/* SPA tabs */ var navLinks=document.querySelectorAll('.nav-bar a[data-tab]');var panels=document.querySelectorAll('.tab-panel');var currentPanel=document.getElementById('tab-summary');navLinks.forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();var tabId='tab-'+this.getAttribute('data-tab');var target=document.getElementById(tabId);if(!target||target===currentPanel)return;navLinks.forEach(function(l){l.classList.remove('active')});this.classList.add('active');currentPanel.style.opacity='0';var prevPanel=currentPanel;setTimeout(function(){prevPanel.classList.remove('active');prevPanel.style.opacity='';target.classList.add('active');target.style.opacity='';void target.offsetWidth;target.style.opacity='1';currentPanel=target},350)})});
+}</script>
+</body>
+</html>
